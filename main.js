@@ -283,6 +283,44 @@ if (watch?.showModal && watchBtn) {
   watch.addEventListener('click', (e) => { if (e.target === watch) watch.close(); });
 }
 
+/* ---------- tool cards: the Homebrew button opens one dialog with that tool's install command ---------- */
+const brew = document.querySelector('[data-brew-dialog]');
+if (brew?.showModal) {
+  const cmd = brew.querySelector('[data-brew-cmd]');
+  const app = brew.querySelector('[data-brew-app]');
+  const copy = brew.querySelector('[data-brew-copy]');
+  const status = brew.querySelector('[data-brew-status]');
+  let closing;
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-brew]');
+    if (!btn) return;
+    clearTimeout(closing);
+    cmd.textContent = `brew install --cask ${btn.dataset.brew}`;
+    app.textContent = btn.closest('.tool').querySelector('.tool__name').textContent;
+    copy.textContent = 'Copy';
+    status.textContent = '';
+    brew.showModal();
+  });
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(cmd.textContent);
+    } catch {
+      // no clipboard access (an insecure origin, a denied permission): select it for a manual copy
+      getSelection().selectAllChildren(cmd);
+      copy.textContent = 'Press ⌘C';
+      return;
+    }
+    copy.textContent = status.textContent = 'Copied';
+    closing = setTimeout(() => brew.close(), 900);
+  });
+  brew.querySelector('[data-brew-cancel]').addEventListener('click', () => brew.close());
+  brew.addEventListener('close', () => clearTimeout(closing));
+  brew.addEventListener('click', (e) => { if (e.target === brew) brew.close(); });
+} else {
+  // no modal dialogs in this browser: the buttons would do nothing
+  document.querySelectorAll('[data-brew]').forEach((b) => { b.hidden = true; });
+}
+
 /* ---------- round table: keep the email link in step with the form ---------- */
 const composer = document.querySelector('[data-composer]');
 if (composer) {

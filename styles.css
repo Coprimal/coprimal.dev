@@ -224,15 +224,36 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tool__points li { position: relative; padding-left: 16px; }
 .tool__points li::before { content: ""; position: absolute; left: 1px; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: var(--line-2); transition: background-color 0.3s var(--ease); }
 .tool__points kbd, .tool__does kbd { font-size: 0.8em; }
-/* the brew command sits above the card's link overlay so it can be selected and copied */
-.tool__brew { position: relative; z-index: 1; align-self: flex-start; margin: 0; font-size: 0.8125rem; color: var(--muted); }
-.tool__brew code { padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; overflow-wrap: anywhere; user-select: all; }
 .tool__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); }
 .os svg { display: inline-block; width: 1.375em; height: 1.375em; margin-right: 0.45em; vertical-align: -0.33em; fill: currentColor; }
 .os__soon { opacity: 0.6; }
 /* the right margin makes up for the apple's own side bearing, so the plus sits midway between the logos */
 .os__plus { margin-right: 0.47em; font-size: 1.25em; line-height: 1; }
 .os__soon svg:first-child { margin-left: 0.35em; }
+/* the Homebrew button sits above the card's link overlay; a quiet ring at rest, Homebrew amber on hover */
+.os__brew {
+  position: relative; z-index: 1;
+  display: inline-grid; place-items: center; width: 2em; height: 2em; margin: -0.35em 0 -0.35em 0.1em; padding: 0;
+  border: 1px solid var(--line-2); border-radius: var(--r-sm); background: transparent; color: var(--ink-2);
+  vertical-align: middle; cursor: pointer;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.os .os__brew svg { width: 1.25em; height: 1.25em; margin: 0; }
+.os__brew:active { transform: translateY(1px); }
+.os__brew:focus-visible { outline: 2px solid #fbb040; outline-offset: 2px; border-color: #fbb040; color: #fbb040; }
+/* the tooltip: aria-label carries the same words for screen readers */
+.os__brew::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px);
+  padding: 6px 9px; border-radius: 6px; background: var(--mist); color: var(--night);
+  font: 700 0.75rem/1 var(--font); white-space: nowrap; box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+  opacity: 0; translate: -50% 4px; pointer-events: none;
+  transition: opacity 0.15s var(--ease), translate 0.15s var(--ease);
+}
+.os__brew:focus-visible::after { opacity: 1; translate: -50% 0; }
+@media (hover: hover) {
+  .os__brew:hover { border-color: #fbb040; background: rgb(251 176 64 / 0.14); color: #fbb040; transform: translateY(-1px); }
+  .os__brew:hover::after { opacity: 1; translate: -50% 0; transition-delay: 0.2s; }
+}
 .tool__more { position: relative; z-index: 1; flex: none; font-weight: 700; color: var(--ink); transition: color 0.3s var(--ease); }
 /* the version and the New / Updated tag sit in the card's empty top-right corner, filled in by main.js;
    clicks pass through to the card's link underneath */
@@ -437,6 +458,31 @@ html:has(.watch[open]) { overflow: hidden; }
 .watch__frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-md); background: var(--screen); box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgb(0 0 0 / 0.5); }
 .watch__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 0.3s var(--ease); }
 .watch__frame.is-loaded iframe { opacity: 1; }
+/* ---------- Homebrew: one dialog for every tool card's brew button ---------- */
+html:has(.brew[open]) { overflow: hidden; }
+.brew {
+  width: min(480px, 100vw - 32px); max-width: none;
+  margin: auto; padding: 0; border: 1px solid var(--line-2); border-radius: var(--r-lg);
+  background: var(--night-2); color: var(--ink); box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+  opacity: 0; transform: scale(0.96);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.brew[open] { opacity: 1; transform: none; }
+.brew::backdrop { background: rgb(17 19 24 / 0); transition: background-color 0.2s var(--ease), overlay 0.2s allow-discrete, display 0.2s allow-discrete; }
+.brew[open]::backdrop { background: rgb(17 19 24 / 0.72); }
+@starting-style {
+  .brew[open] { opacity: 0; transform: scale(0.96); }
+  .brew[open]::backdrop { background: rgb(17 19 24 / 0); }
+}
+.brew__box { padding: 24px; }
+.brew__title { display: flex; align-items: center; gap: 10px; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.brew__title svg { flex: none; width: 24px; height: 24px; fill: #fbb040; }
+.brew__note { margin-top: 10px; font-size: 0.9375rem; color: var(--muted); }
+.brew__cmd { margin: 8px 0 22px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--night); font: 400 0.875rem/1.5 var(--mono); color: var(--mist); white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.brew__cmd::before { content: "$ "; color: var(--muted); user-select: none; }
+.brew__actions { display: flex; justify-content: flex-end; gap: 10px; }
+.brew__actions .btn { min-height: 40px; padding: 0 18px; font-size: 0.9375rem; }
+.brew__copy { min-width: 6.5em; }
 /* the spinner shows only if the player takes longer than 150 ms */
 .watch__spin { position: absolute; inset: 0; width: 28px; height: 28px; margin: auto; border: 2px solid var(--line-2); border-top-color: var(--sky); border-radius: 50%; animation: watch-in 0.2s 0.15s both, watch-spin 0.8s linear infinite; }
 .watch__frame.is-loaded .watch__spin { display: none; }
