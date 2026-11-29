@@ -224,6 +224,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tool__points li { position: relative; padding-left: 16px; }
 .tool__points li::before { content: ""; position: absolute; left: 1px; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: var(--line-2); transition: background-color 0.3s var(--ease); }
 .tool__points kbd, .tool__does kbd { font-size: 0.8em; }
+/* the brew command sits above the card's link overlay so it can be selected and copied */
+.tool__brew { position: relative; z-index: 1; align-self: flex-start; margin: 0; font-size: 0.8125rem; color: var(--muted); }
+.tool__brew code { padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; overflow-wrap: anywhere; user-select: all; }
 .tool__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); }
 .os svg { display: inline-block; width: 1.375em; height: 1.375em; margin-right: 0.45em; vertical-align: -0.33em; fill: currentColor; }
 .os__soon { opacity: 0.6; }
