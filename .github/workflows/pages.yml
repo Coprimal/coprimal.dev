@@ -1,7 +1,7 @@
 name: Deploy website
 
 # Publishes the landing page to GitHub Pages (https://coprimal.dev/).
-# Only index.html, styles.css, main.js, assets/ and tools.json are published.
+# Only index.html, styles.css, main.js, apps.json, assets/ and tools.json are published.
 # tools.json is generated from GitHub at deploy by scripts/tools-json.sh: each tool's latest version and dates.
 # Requires Settings > Pages > Source = "GitHub Actions".
 
@@ -37,7 +37,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir -p _site
-          cp index.html styles.css main.js _site/
+          cp index.html styles.css main.js apps.json _site/
           cp -R assets _site/assets
           [ -f _site/index.html ] || { echo "::error::_site/index.html is missing"; exit 1; }
 

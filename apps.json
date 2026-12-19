@@ -1,0 +1,140 @@
+{
+  "apps": [
+    {
+      "id": "flypad",
+      "name": "FlyPad",
+      "repo": "Coprimal/FlyPad",
+      "url": "https://flypad.coprimal.dev",
+      "description": "A floating scratchpad for code and Markdown, one click away.",
+      "icon": "https://coprimal.dev/assets/apps/flypad.png"
+    },
+    {
+      "id": "histq",
+      "name": "Histq",
+      "repo": "Coprimal/Histq",
+      "url": "https://histq.coprimal.dev",
+      "description": "A fast, native git client for macOS with a clear commit graph.",
+      "icon": "https://coprimal.dev/assets/apps/histq.png"
+    },
+    {
+      "id": "dblore",
+      "name": "Dblore",
+      "repo": "Coprimal/Dblore",
+      "url": "https://dblore.coprimal.dev",
+      "description": "A macOS database client with notebooks and a SQL editor.",
+      "icon": "https://coprimal.dev/assets/apps/dblore.png"
+    },
+    {
+      "id": "dotlore",
+      "name": "Dotlore",
+      "repo": "Coprimal/dotlore",
+      "url": "https://dotlore.coprimal.dev",
+      "description": "Syncs your git-ignored AI-agent files between your Macs.",
+      "icon": "https://coprimal.dev/assets/apps/dotlore.png"
+    },
+    {
+      "id": "echodiar",
+      "name": "EchoDiar",
+      "repo": "Coprimal/EchoDiar",
+      "url": "https://echodiar.coprimal.dev",
+      "description": "Records meetings and audio, transcribes on your device, shows who said what.",
+      "icon": "https://coprimal.dev/assets/apps/echodiar.png"
+    },
+    {
+      "id": "popguy",
+      "name": "PopGuy",
+      "repo": "Coprimal/PopGuy",
+      "url": "https://popguy.coprimal.dev",
+      "description": "Select text in any app and a little guy pops up to improve, translate or look it up.",
+      "icon": "https://coprimal.dev/assets/apps/popguy.png"
+    },
+    {
+      "id": "memlore",
+      "name": "Memlore",
+      "repo": "Coprimal/memlore",
+      "url": "https://memlore.app",
+      "description": "A private, cross-platform journal with optional AI.",
+      "icon": "https://coprimal.dev/assets/apps/memlore.png"
+    },
+    {
+      "id": "xpense",
+      "name": "Xpense",
+      "repo": "Coprimal/xpense",
+      "url": "https://xpense.coprimal.dev",
+      "description": "Splits shared costs for a trip or a household, right in your browser.",
+      "icon": "https://coprimal.dev/assets/apps/xpense.png"
+    },
+    {
+      "id": "localchat",
+      "name": "LocalChat",
+      "repo": "Coprimal/LocalChat",
+      "url": "https://localchat.coprimal.dev",
+      "description": "Chat with everyone on your Wi-Fi, no internet needed.",
+      "icon": "https://coprimal.dev/assets/apps/localchat.png"
+    },
+    {
+      "id": "coding-friend",
+      "name": "Coding Friend",
+      "repo": "Coprimal/coding-friend",
+      "url": "https://cf.coprimal.dev",
+      "description": "Makes your AI coding agent work like a disciplined engineer.",
+      "icon": "https://coprimal.dev/assets/apps/coding-friend.png"
+    },
+    {
+      "id": "face-grouper",
+      "name": "face-grouper",
+      "repo": "Coprimal/face-grouper",
+      "url": "https://github.com/Coprimal/face-grouper",
+      "description": "Sorts photos and videos into one folder per person, offline.",
+      "icon": "https://coprimal.dev/assets/apps/face-grouper.png"
+    },
+    {
+      "id": "cmdtab",
+      "name": "CmdTab",
+      "repo": "Coprimal/CmdTab",
+      "url": "https://github.com/Coprimal/CmdTab",
+      "description": "Switch between windows instead of apps with Cmd Tab.",
+      "icon": "https://coprimal.dev/assets/apps/cmdtab.png"
+    },
+    {
+      "id": "simplemapper",
+      "name": "SimpleMapper",
+      "repo": "Coprimal/SimpleMapper",
+      "url": "https://github.com/Coprimal/SimpleMapper",
+      "description": "Remaps any key to any other, a light Karabiner-Elements alternative.",
+      "icon": "https://coprimal.dev/assets/apps/simplemapper.png"
+    },
+    {
+      "id": "opendisplay",
+      "name": "OpenDisplay",
+      "repo": "Coprimal/OpenDisplay",
+      "url": "https://github.com/Coprimal/OpenDisplay",
+      "description": "Sharp HiDPI sizes for external displays, with every screen control in the menu bar.",
+      "icon": "https://coprimal.dev/assets/apps/opendisplay.png"
+    },
+    {
+      "id": "fastmoji",
+      "name": "FastMoji",
+      "repo": "Coprimal/FastMoji",
+      "url": "https://github.com/Coprimal/FastMoji",
+      "description": "Inserts emoji anywhere: type ::smile or press Cmd ;.",
+      "icon": "https://coprimal.dev/assets/apps/fastmoji.png"
+    },
+    {
+      "id": "segdown",
+      "name": "SegDown",
+      "repo": "Coprimal/SegDown",
+      "url": "https://github.com/Coprimal/SegDown",
+      "description": "Downloads a whole video, or only the time ranges you mark.",
+      "icon": "https://coprimal.dev/assets/apps/segdown.png"
+    },
+    {
+      "id": "quick-clear",
+      "name": "Quick Clear",
+      "repo": "Coprimal/quick-clear-chrome",
+      "url": "https://github.com/Coprimal/quick-clear-chrome",
+      "description": "Clears browsing history, downloads and site data in one click.",
+      "icon": "https://coprimal.dev/assets/apps/quick-clear.png"
+    }
+  ]
+}

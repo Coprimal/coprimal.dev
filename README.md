@@ -1,6 +1,10 @@
 # coprimal.dev
 The source code of coprimal.dev.
 
+## Apps list (apps.json)
+
+`apps.json` is the one list of Coprimal apps (id, name, repo, URL, short description, icon at `assets/apps/<id>.png`, 128 px). Every app's README and landing page has a "More apps from Coprimal" section built from it, and each app's `/cf-ship` step re-reads it to add new apps. When you add a tool card, add its entry to `apps.json` and its icon to `assets/apps/` too. `url` is the app's own site, or its repository when it has none.
+
 ## Tool versions
 
 The version and the New/Updated tag on each tool card come from GitHub at deploy time. `scripts/tools-json.sh` writes `tools.json` from the latest release of each card's `data-repo`, and falls back to the version in the repo's package.json if it has no release. `main.js` shows "New" if the repo was created in the last 14 days, else "Updated" if its latest release is in the last 14 days.
