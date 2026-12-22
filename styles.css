@@ -237,7 +237,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tool__tag { padding: 4px 8px; border-radius: 999px; font: 700 0.6875rem/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; }
 .tool__tag--new { background: rgba(242, 193, 78, 0.16); color: #f2c14e; box-shadow: inset 0 0 0 1px rgba(242, 193, 78, 0.35); }
 .tool__tag--updated { background: rgba(63, 185, 123, 0.16); color: #5fd197; box-shadow: inset 0 0 0 1px rgba(63, 185, 123, 0.35); }
-.tool__tag--soon { background: rgba(115, 167, 232, 0.16); color: var(--sky); box-shadow: inset 0 0 0 1px rgba(115, 167, 232, 0.35); }
+/* the one solid tag: it stands out from New and Updated */
+.tool__tag--soon { padding: 7px 12px; font-size: 0.75rem; background: linear-gradient(135deg, #a9cbf7, var(--sky)); color: var(--night); box-shadow: 0 0 18px rgba(115, 167, 232, 0.45); }
 /* the open seat has no hue of its own: every hue turns around it */
 .tool--yours { background: var(--night-2); }
 .tool--yours::before { background: conic-gradient(from var(--ang) at 28% 22%, oklch(55% 0.14 0 / 0.32), oklch(55% 0.14 90 / 0.32), oklch(55% 0.14 180 / 0.32), oklch(55% 0.14 270 / 0.32), oklch(55% 0.14 360 / 0.32)); }
