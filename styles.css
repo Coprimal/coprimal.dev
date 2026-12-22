@@ -237,13 +237,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tool__tag { padding: 4px 8px; border-radius: 999px; font: 700 0.6875rem/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; }
 .tool__tag--new { background: rgba(242, 193, 78, 0.16); color: #f2c14e; box-shadow: inset 0 0 0 1px rgba(242, 193, 78, 0.35); }
 .tool__tag--updated { background: rgba(63, 185, 123, 0.16); color: #5fd197; box-shadow: inset 0 0 0 1px rgba(63, 185, 123, 0.35); }
+.tool__tag--soon { background: rgba(115, 167, 232, 0.16); color: var(--sky); box-shadow: inset 0 0 0 1px rgba(115, 167, 232, 0.35); }
 /* the open seat has no hue of its own: every hue turns around it */
 .tool--yours { background: var(--night-2); }
 .tool--yours::before { background: conic-gradient(from var(--ang) at 28% 22%, oklch(55% 0.14 0 / 0.32), oklch(55% 0.14 90 / 0.32), oklch(55% 0.14 180 / 0.32), oklch(55% 0.14 270 / 0.32), oklch(55% 0.14 360 / 0.32)); }
 .tool--yours::after { background: conic-gradient(from var(--ang), oklch(76% 0.15 0), oklch(76% 0.15 90), oklch(76% 0.15 180), oklch(76% 0.15 270), oklch(76% 0.15 360)); }
 .tool--yours .tool__orbit { stroke-dasharray: 3 7; stroke-linecap: round; stroke-opacity: 0.45; }
-/* three columns leave it alone on the last row, so there it takes the whole row, mark beside text */
-@media (min-width: 1024px) {
+/* two and three columns leave it alone on the last row, so there it takes the whole row, mark beside text */
+@media (min-width: 640px) {
   .tool--yours { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 28px; align-content: center; }
   .tool--yours .tool__mark { grid-row: span 2; margin-block: -6px; }
   .tool--yours h3 { align-self: end; }
