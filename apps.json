@@ -13,7 +13,7 @@
       "name": "Histq",
       "repo": "Coprimal/Histq",
       "url": "https://histq.coprimal.dev",
-      "description": "A fast, native git client for macOS with a clear commit graph.",
+      "description": "A fast, native git client for macOS and Windows with a clear commit graph.",
       "icon": "https://coprimal.dev/assets/apps/histq.png"
     },
     {
