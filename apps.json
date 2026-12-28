@@ -117,7 +117,7 @@
       "name": "FastMoji",
       "repo": "Coprimal/FastMoji",
       "url": "https://github.com/Coprimal/FastMoji",
-      "description": "Inserts emoji anywhere: type ::smile or press Cmd ;.",
+      "description": "Inserts emoji anywhere on macOS, Windows and Linux: type ::smile or press a hotkey.",
       "icon": "https://coprimal.dev/assets/apps/fastmoji.png"
     },
     {
