@@ -32,6 +32,8 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
+          # Not the commit that started the run: a run that waited in the queue must not publish an older site.
+          ref: main
           persist-credentials: false
 
       - name: Stage site
