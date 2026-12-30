@@ -29,7 +29,7 @@
       "name": "Dotlore",
       "repo": "Coprimal/dotlore",
       "url": "https://dotlore.coprimal.dev",
-      "description": "Syncs your git-ignored AI-agent files between your Macs.",
+      "description": "Syncs your git-ignored AI-agent files between macOS, Windows and Linux.",
       "icon": "https://coprimal.dev/assets/apps/dotlore.png"
     },
     {
